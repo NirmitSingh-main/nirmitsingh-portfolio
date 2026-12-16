@@ -19,11 +19,15 @@ export function CustomCursor() {
     let ringX = -100;
     let ringY = -100;
     let rafId = 0;
+    let isShown = false;
 
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      if (!visible) setVisible(true);
+      if (!isShown) {
+        isShown = true;
+        setVisible(true);
+      }
 
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
@@ -50,7 +54,10 @@ export function CustomCursor() {
       }
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      isShown = false;
+      setVisible(false);
+    };
 
     const tick = () => {
       ringX += (mouseX - ringX) * 0.16;
@@ -70,7 +77,7 @@ export function CustomCursor() {
       document.removeEventListener("mouseleave", onLeave);
       cancelAnimationFrame(rafId);
     };
-  }, [visible]);
+  }, []);
 
   return (
     <div
