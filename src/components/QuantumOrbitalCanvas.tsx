@@ -53,9 +53,9 @@ export function QuantumOrbitalCanvas() {
     const coreGeo = new THREE.IcosahedronGeometry(1.18, 2);
     const coreWireGeo = new THREE.WireframeGeometry(coreGeo);
     const coreMat = new THREE.LineBasicMaterial({
-      color: 0x382344,
+      color: 0x7757e8,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.42,
     });
     const coreMesh = new THREE.LineSegments(coreWireGeo, coreMat);
     rootGroup.add(coreMesh);
@@ -75,7 +75,7 @@ export function QuantumOrbitalCanvas() {
     const ringConfigs = [
       { radius: 1.85, tube: 0.012, color: 0x7757e8, rotX: 1.15, rotY: 0.4, speed: 0.35 },
       { radius: 2.18, tube: 0.01, color: 0xff5638, rotX: -0.75, rotY: 0.9, speed: -0.26 },
-      { radius: 2.48, tube: 0.009, color: 0x19151f, rotX: 0.42, rotY: -0.65, speed: 0.18 },
+      { radius: 2.48, tube: 0.009, color: 0xc6e86b, rotX: 0.42, rotY: -0.65, speed: 0.18 },
     ];
 
     const rings: { mesh: THREE.Mesh; node: THREE.Mesh; radius: number; speed: number }[] = [];
@@ -113,10 +113,10 @@ export function QuantumOrbitalCanvas() {
     const colors = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color(0x19151f),
+      new THREE.Color(0xf5f0e8),
       new THREE.Color(0x7757e8),
       new THREE.Color(0xff5638),
-      new THREE.Color(0x382344),
+      new THREE.Color(0xc6e86b),
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -282,8 +282,8 @@ export function QuantumOrbitalCanvas() {
             cx="200"
             cy="200"
             r="142"
-            stroke="#19151F"
-            strokeOpacity="0.16"
+            stroke="#F5F0E8"
+            strokeOpacity="0.2"
             strokeDasharray="4 6"
           />
           <ellipse
@@ -309,13 +309,13 @@ export function QuantumOrbitalCanvas() {
             cy="200"
             rx="116"
             ry="116"
-            stroke="#382344"
-            strokeOpacity="0.35"
+            stroke="#C6E86B"
+            strokeOpacity="0.4"
           />
-          <circle cx="200" cy="200" r="22" fill="#FF5638" fillOpacity="0.88" />
-          <circle cx="336" cy="140" r="6" fill="#C6E86B" stroke="#19151F" />
+          <circle cx="200" cy="200" r="22" fill="#FF5638" fillOpacity="0.92" />
+          <circle cx="336" cy="140" r="6" fill="#C6E86B" stroke="#110D17" />
           <circle cx="88" cy="268" r="5" fill="#7757E8" />
-          <circle cx="255" cy="96" r="4" fill="#19151F" />
+          <circle cx="255" cy="96" r="4" fill="#F5F0E8" />
         </svg>
       </div>
     );
