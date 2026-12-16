@@ -26,18 +26,3 @@ npm run lint
 npm run build
 npm run start
 ```
-
-## Optional Public CV Download
-
-To avoid exposing private contact details (phone number or residential address), no raw CV PDF is bundled by default. To enable the CV download button in the hero:
-
-1. Place a redacted public CV PDF at `public/cv/Nirmit_Singh_CV.pdf`.
-2. Update `publicCvPath` in `src/data/profile.ts` to `"/cv/Nirmit_Singh_CV.pdf"`.
-
-## Deploying to Vercel
-
-1. Push this repository to GitHub (`main` branch).
-2. Go to [Vercel](https://vercel.com/new) and import `NirmitSingh-main/nirmitsingh-portfolio`.
-3. Keep the default **Next.js** framework preset (no custom build overrides needed).
-4. Optionally add `NEXT_PUBLIC_SITE_URL` in Project Settings -> Environment Variables.
-5. Click **Deploy**.
