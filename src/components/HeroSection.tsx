@@ -170,8 +170,11 @@ export function HeroSection() {
             />
             <QuantumOrbitalCanvas />
 
-            <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-ivory/15 bg-ink/85 px-3.5 py-1 backdrop-blur-sm">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ivory/80">
+            <div className="pointer-events-none absolute bottom-3.5 left-1/2 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-full border border-ivory/15 bg-ink/85 px-3.5 py-1 text-center backdrop-blur-sm">
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-ivory/80 sm:hidden">
+                Orbital Manifold · Tap to Excite
+              </span>
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-ivory/80 sm:inline">
                 Orbital Harmonic Manifold · Click to Excite
               </span>
             </div>

@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 export function QuantumOrbitalCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [fallbackMode, setFallbackMode] = useState(false);
+  const [reducedMode, setReducedMode] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -14,29 +14,32 @@ export function QuantumOrbitalCanvas() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const isSmallScreen = window.innerWidth < 768;
 
-    if (prefersReduced || isSmallScreen) {
-      setFallbackMode(true);
+    if (prefersReduced) {
+      setReducedMode(true);
       return;
     }
+
+    const isSmallScreen = window.innerWidth < 768;
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isSmallScreen,
         alpha: true,
-        powerPreference: "high-performance",
+        powerPreference: isSmallScreen ? "default" : "high-performance",
       });
     } catch {
-      setFallbackMode(true);
+      setReducedMode(true);
       return;
     }
 
-    const width = container.clientWidth || 560;
-    const height = container.clientHeight || 560;
+    const width = container.clientWidth || 340;
+    const height = container.clientHeight || 340;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2)
+    );
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.innerHTML = "";
@@ -44,18 +47,18 @@ export function QuantumOrbitalCanvas() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0.25, 6.2);
+    camera.position.set(0, 0.25, isSmallScreen ? 6.6 : 6.2);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // 1. Inner Quantum Polyhedral Lattice
-    const coreGeo = new THREE.IcosahedronGeometry(1.18, 2);
+    // 1. Inner Quantum Polyhedral Lattice (lighter detail on mobile)
+    const coreGeo = new THREE.IcosahedronGeometry(1.18, isSmallScreen ? 1 : 2);
     const coreWireGeo = new THREE.WireframeGeometry(coreGeo);
     const coreMat = new THREE.LineBasicMaterial({
       color: 0x7757e8,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.46,
     });
     const coreMesh = new THREE.LineSegments(coreWireGeo, coreMat);
     rootGroup.add(coreMesh);
@@ -66,33 +69,40 @@ export function QuantumOrbitalCanvas() {
       color: 0xff5638,
       wireframe: true,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.85,
     });
     const nucleusMesh = new THREE.Mesh(nucleusGeo, nucleusMat);
     rootGroup.add(nucleusMesh);
 
     // 2. Three Tilted Orbital Harmonics
     const ringConfigs = [
-      { radius: 1.85, tube: 0.012, color: 0x7757e8, rotX: 1.15, rotY: 0.4, speed: 0.35 },
-      { radius: 2.18, tube: 0.01, color: 0xff5638, rotX: -0.75, rotY: 0.9, speed: -0.26 },
-      { radius: 2.48, tube: 0.009, color: 0xc6e86b, rotX: 0.42, rotY: -0.65, speed: 0.18 },
+      { radius: 1.85, tube: 0.013, color: 0x7757e8, rotX: 1.15, rotY: 0.4, speed: 0.35 },
+      { radius: 2.18, tube: 0.011, color: 0xff5638, rotX: -0.75, rotY: 0.9, speed: -0.26 },
+      { radius: 2.48, tube: 0.01, color: 0xc6e86b, rotX: 0.42, rotY: -0.65, speed: 0.18 },
     ];
 
     const rings: { mesh: THREE.Mesh; node: THREE.Mesh; radius: number; speed: number }[] = [];
     const ringGeos: THREE.BufferGeometry[] = [];
     const ringMats: THREE.Material[] = [];
 
+    const tubularSegments = isSmallScreen ? 76 : 140;
+
     ringConfigs.forEach((cfg, idx) => {
-      const torusGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 12, 140);
+      const torusGeo = new THREE.TorusGeometry(
+        cfg.radius,
+        cfg.tube,
+        10,
+        tubularSegments
+      );
       const torusMat = new THREE.MeshBasicMaterial({
         color: cfg.color,
         transparent: true,
-        opacity: idx === 2 ? 0.28 : 0.68,
+        opacity: idx === 2 ? 0.32 : 0.72,
       });
       const ring = new THREE.Mesh(torusGeo, torusMat);
       ring.rotation.set(cfg.rotX, cfg.rotY, 0);
 
-      const nodeGeo = new THREE.SphereGeometry(0.065, 16, 16);
+      const nodeGeo = new THREE.SphereGeometry(0.068, 12, 12);
       const nodeMat = new THREE.MeshBasicMaterial({
         color: idx === 0 ? 0xc6e86b : idx === 1 ? 0xff5638 : 0x7757e8,
       });
@@ -106,8 +116,8 @@ export function QuantumOrbitalCanvas() {
       ringMats.push(torusMat, nodeMat);
     });
 
-    // 3. Probability Cloud Particle Field (1,600 harmonic points)
-    const particleCount = 1600;
+    // 3. Probability Cloud Particle Field (480 lightweight points on mobile, 1,600 on desktop)
+    const particleCount = isSmallScreen ? 480 : 1600;
     const positions = new Float32Array(particleCount * 3);
     const basePositions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
@@ -124,7 +134,6 @@ export function QuantumOrbitalCanvas() {
       const v = Math.random();
       const theta = 2 * Math.PI * u;
       const phi = Math.acos(2 * v - 1);
-      // Harmonic radial distribution resembling orbital shells
       const shell = i % 3 === 0 ? 1.55 : i % 3 === 1 ? 2.15 : 2.68;
       const r = shell + (Math.random() - 0.5) * 0.36;
 
@@ -151,40 +160,48 @@ export function QuantumOrbitalCanvas() {
     particleGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
     const particleMat = new THREE.PointsMaterial({
-      size: 0.032,
+      size: isSmallScreen ? 0.044 : 0.032,
       vertexColors: true,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.82,
       sizeAttenuation: true,
     });
 
     const particleCloud = new THREE.Points(particleGeo, particleMat);
     rootGroup.add(particleCloud);
 
-    // Smooth pointer state
+    // Smooth pointer / touch state
     const targetPointer = { x: 0, y: 0 };
     const currentPointer = { x: 0, y: 0 };
     let pulseImpulse = 0;
 
-    const handlePointerMove = (e: PointerEvent) => {
+    const updatePointerFromClient = (clientX: number, clientY: number) => {
       const rect = container.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      if (rect.width === 0 || rect.height === 0) return;
+      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
       targetPointer.x = Math.max(-1.2, Math.min(1.2, nx));
       targetPointer.y = Math.max(-1.2, Math.min(1.2, ny));
     };
 
-    const handleClick = () => {
+    const handlePointerMove = (e: PointerEvent) => {
+      updatePointerFromClient(e.clientX, e.clientY);
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      updatePointerFromClient(e.clientX, e.clientY);
       pulseImpulse = 1.0;
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    container.addEventListener("click", handleClick);
+    container.addEventListener("pointerdown", handlePointerDown, {
+      passive: true,
+    });
 
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 560;
-      const h = container.clientHeight || 560;
+      const w = container.clientWidth || 340;
+      const h = container.clientHeight || 340;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -203,15 +220,15 @@ export function QuantumOrbitalCanvas() {
       currentPointer.y += (targetPointer.y - currentPointer.y) * 0.05;
       pulseImpulse *= 0.94;
 
-      rootGroup.rotation.y = t * 0.12 + currentPointer.x * 0.55;
-      rootGroup.rotation.x = Math.sin(t * 0.3) * 0.14 - currentPointer.y * 0.42;
+      rootGroup.rotation.y = t * 0.14 + currentPointer.x * 0.55;
+      rootGroup.rotation.x = Math.sin(t * 0.35) * 0.16 - currentPointer.y * 0.42;
 
       coreMesh.rotation.y = -t * 0.22;
       coreMesh.rotation.z = t * 0.15;
 
       nucleusMesh.rotation.x = t * 0.5;
       nucleusMesh.rotation.y = t * 0.65;
-      const nScale = 1 + Math.sin(t * 2.2) * 0.08 + pulseImpulse * 0.28;
+      const nScale = 1 + Math.sin(t * 2.2) * 0.08 + pulseImpulse * 0.32;
       nucleusMesh.scale.setScalar(nScale);
 
       rings.forEach((r, idx) => {
@@ -224,7 +241,6 @@ export function QuantumOrbitalCanvas() {
         );
       });
 
-      // Harmonic radial breathing on particle cloud
       const posAttr = particleGeo.getAttribute("position") as THREE.BufferAttribute;
       const arr = posAttr.array as Float32Array;
       for (let i = 0; i < particleCount; i++) {
@@ -235,7 +251,7 @@ export function QuantumOrbitalCanvas() {
         const wave =
           1 +
           0.045 * Math.sin(t * 1.4 + bx * 1.8 + by * 1.5) +
-          pulseImpulse * 0.14 * Math.sin(bz * 3.0 + t * 5.0);
+          pulseImpulse * 0.16 * Math.sin(bz * 3.0 + t * 5.0);
         arr[ix] = bx * wave;
         arr[ix + 1] = by * wave;
         arr[ix + 2] = bz * wave;
@@ -252,7 +268,7 @@ export function QuantumOrbitalCanvas() {
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("resize", handleResize);
-      container.removeEventListener("click", handleClick);
+      container.removeEventListener("pointerdown", handlePointerDown);
 
       coreGeo.dispose();
       coreWireGeo.dispose();
@@ -267,7 +283,7 @@ export function QuantumOrbitalCanvas() {
     };
   }, []);
 
-  if (fallbackMode) {
+  if (reducedMode) {
     return (
       <div
         className="relative flex h-full w-full items-center justify-center"
@@ -326,8 +342,8 @@ export function QuantumOrbitalCanvas() {
       ref={containerRef}
       data-cursor="view"
       data-cursor-label="Pulse"
-      title="Click to excite orbital harmonic field"
-      className="h-full w-full cursor-pointer"
+      title="Tap or click to excite orbital harmonic field"
+      className="h-full w-full cursor-pointer touch-pan-y"
       aria-label="Interactive 3D quantum-orbital manifold"
     />
   );

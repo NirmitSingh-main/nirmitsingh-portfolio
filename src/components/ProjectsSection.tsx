@@ -162,7 +162,7 @@ export function ProjectsSection() {
         ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 78%",
+          start: "top 88%",
           once: true,
         },
       });

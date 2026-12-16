@@ -22,7 +22,7 @@ export function AboutSection() {
         ease: "power2.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 78%",
+          start: "top 88%",
           once: true,
         },
       });
