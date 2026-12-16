@@ -8,10 +8,10 @@ import { profileData, ExperienceItem } from "@/data/profile";
 gsap.registerPlugin(ScrollTrigger);
 
 const KIND_STYLES: Record<ExperienceItem["kind"], string> = {
-  Award: "border-vermilion/50 bg-vermilion/15 text-vermilion",
-  Selection: "border-lime/50 bg-lime/15 text-lime",
-  Leadership: "border-violet/50 bg-violet/20 text-ivory",
-  Participation: "border-ivory/20 bg-ink-soft text-muted-light",
+  Award: "border-vermilion/40 bg-vermilion/15 text-vermilion",
+  Selection: "border-ink/25 bg-lime/55 text-ink",
+  Leadership: "border-violet/40 bg-violet/15 text-violet",
+  Participation: "border-ink/20 bg-ivory-dim text-ink/75",
 };
 
 export function ExperienceSection() {
@@ -42,42 +42,37 @@ export function ExperienceSection() {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative border-b border-ivory/10 bg-obsidian py-24 text-ivory sm:py-32"
+      className="relative border-b border-ink/15 bg-ivory-dim/45 py-24 text-ink sm:py-32"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_50%,rgba(56,35,68,0.45),transparent_52%)]"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-14 grid grid-cols-1 gap-6 border-b border-ivory/12 pb-8 lg:grid-cols-12 lg:items-end">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="mb-14 grid grid-cols-1 gap-6 border-b border-ink/15 pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-vermilion">
               04 / Honors, Leadership & Hackathons
             </span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-ivory sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-ink sm:text-5xl">
               Competitions,{" "}
-              <span className="font-serif font-normal italic text-vermilion">
+              <span className="font-serif font-normal italic text-violet">
                 technical leadership
               </span>{" "}
               & research sprints
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-muted-light lg:col-span-5">
+          <p className="text-sm leading-relaxed text-ink/70 lg:col-span-5">
             Distinctions, team leadership roles, and national engineering
             hackathons across space systems, signal intelligence, and applied
             AI.
           </p>
         </div>
 
-        <div className="divide-y divide-ivory/10 border-b border-ivory/10">
+        <div className="divide-y divide-ink/15 border-b border-ink/15">
           {profileData.experience.map((item) => (
             <div
               key={item.id}
-              className="exp-row grid grid-cols-1 gap-3 py-6 transition-colors hover:bg-ink/70 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-4"
+              className="exp-row grid grid-cols-1 gap-3 py-6 transition-colors hover:bg-ivory/60 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-3"
             >
               <div className="flex items-center justify-between sm:col-span-3 sm:justify-start sm:gap-4">
-                <span className="font-mono text-xs font-semibold text-ivory/90">
+                <span className="font-mono text-xs font-semibold text-ink/80">
                   {item.year}
                 </span>
                 <span
@@ -90,15 +85,15 @@ export function ExperienceSection() {
               </div>
 
               <div className="sm:col-span-5">
-                <h3 className="font-display text-lg font-bold text-ivory sm:text-xl">
+                <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 font-mono text-xs text-muted-light">
+                <p className="mt-0.5 font-mono text-xs text-muted">
                   {item.organization}
                 </p>
               </div>
 
-              <p className="text-sm leading-relaxed text-ivory/75 sm:col-span-4">
+              <p className="text-sm leading-relaxed text-ink/75 sm:col-span-4">
                 {item.detail}
               </p>
             </div>

@@ -46,23 +46,18 @@ export default async function ProjectCaseStudyPage({
 
   return (
     <>
-      <article className="relative min-h-screen bg-obsidian pt-28 pb-24 text-ivory sm:pt-32">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-editorial-mesh opacity-65"
-        />
-
-        <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 lg:px-12">
-          <div className="mb-10 flex items-center justify-between border-b border-ivory/15 pb-5">
+      <article className="min-h-screen bg-ivory pt-28 pb-24 text-ink sm:pt-32">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-12">
+          <div className="mb-10 flex items-center justify-between border-b border-ink/15 pb-5">
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ivory/75 transition-colors hover:text-lime"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink/75 transition-colors hover:text-vermilion"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Selected Work
             </Link>
 
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-light">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
               Case Study {project.number} / 0{profileData.projects.length}
             </span>
           </div>
@@ -70,36 +65,36 @@ export default async function ProjectCaseStudyPage({
           {/* Header block */}
           <header>
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
-              <span className="rounded-full bg-gradient-to-r from-vermilion to-violet px-3 py-1 font-semibold text-ivory">
+              <span className="rounded-full bg-ink px-3 py-1 text-ivory">
                 {project.number}
               </span>
-              <span className="text-lime">{project.category}</span>
-              <span className="text-muted-light">· {project.year}</span>
+              <span className="text-vermilion">{project.category}</span>
+              <span className="text-muted">· {project.year}</span>
             </div>
 
-            <h1 className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-ivory sm:text-6xl">
+            <h1 className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-ink sm:text-6xl">
               {project.name}
             </h1>
-            <p className="mt-2 font-serif text-2xl italic text-muted-light sm:text-3xl">
+            <p className="mt-2 font-serif text-2xl italic text-ink/75 sm:text-3xl">
               {project.subtitle}
             </p>
 
-            <p className="mt-6 text-lg leading-relaxed text-ivory/85">
+            <p className="mt-6 text-lg leading-relaxed text-ink/85">
               {project.shortDescription}
             </p>
 
             {/* Quick metadata & repository link */}
-            <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-ivory/15 bg-ink/85 p-5 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-ink/15 bg-ivory-dim/55 p-5 sm:grid-cols-3">
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-light">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                   Status
                 </span>
-                <span className="mt-1 block font-mono text-xs font-semibold text-ivory">
+                <span className="mt-1 block font-mono text-xs font-semibold text-ink">
                   {project.status}
                 </span>
               </div>
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-light">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                   Repository
                 </span>
                 {project.githubUrl ? (
@@ -107,22 +102,22 @@ export default async function ProjectCaseStudyPage({
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 font-mono text-xs font-semibold text-lime hover:underline"
+                    className="mt-1 inline-flex items-center gap-1 font-mono text-xs font-semibold text-vermilion hover:underline"
                   >
                     View on GitHub
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 ) : (
-                  <span className="mt-1 block font-mono text-xs text-ivory/75">
+                  <span className="mt-1 block font-mono text-xs text-ink/75">
                     {project.repoStatusLabel}
                   </span>
                 )}
               </div>
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-light">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                   Key Outcome
                 </span>
-                <span className="mt-1 block font-mono text-xs font-semibold text-ivory">
+                <span className="mt-1 block font-mono text-xs font-semibold text-ink">
                   {project.measurableResult ||
                     project.achievement ||
                     "End-to-end engineering prototype"}
@@ -131,8 +126,8 @@ export default async function ProjectCaseStudyPage({
             </div>
           </header>
 
-          {/* Interactive architectural visualization */}
-          <div className="gradient-border-card mt-12 overflow-hidden rounded-2xl p-2 shadow-2xl">
+          {/* Dark obsidian architectural diagram */}
+          <div className="mt-12 overflow-hidden rounded-2xl border border-ink/20 bg-obsidian p-2 shadow-xl">
             <ProjectVisual kind={project.visualKind} />
           </div>
           <p className="mt-2 font-mono text-[11px] text-muted">
@@ -141,12 +136,12 @@ export default async function ProjectCaseStudyPage({
           </p>
 
           {/* Deep dive */}
-          <div className="mt-14 space-y-12 border-t border-ivory/15 pt-12">
+          <div className="mt-14 space-y-12 border-t border-ink/15 pt-12">
             <section>
               <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-vermilion">
                 01 / Problem & Scientific Context
               </h2>
-              <p className="mt-3 text-base leading-[1.8] text-ivory/85 sm:text-lg">
+              <p className="mt-3 text-base leading-[1.8] text-ink/85 sm:text-lg">
                 {project.problemContext}
               </p>
             </section>
@@ -155,7 +150,7 @@ export default async function ProjectCaseStudyPage({
               <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-vermilion">
                 02 / System Architecture
               </h2>
-              <p className="mt-3 text-base leading-[1.8] text-ivory/85 sm:text-lg">
+              <p className="mt-3 text-base leading-[1.8] text-ink/85 sm:text-lg">
                 {project.architectureSummary}
               </p>
             </section>
@@ -164,11 +159,11 @@ export default async function ProjectCaseStudyPage({
               <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-vermilion">
                 03 / My Contributions
               </h2>
-              <ul className="mt-4 space-y-3 border-l-2 border-ivory/25 pl-5">
+              <ul className="mt-4 space-y-3 border-l-2 border-ink/20 pl-5">
                 {project.contributions.map((item) => (
                   <li
                     key={item}
-                    className="text-base leading-relaxed text-ivory/85"
+                    className="text-base leading-relaxed text-ink/85"
                   >
                     {item}
                   </li>
@@ -177,22 +172,22 @@ export default async function ProjectCaseStudyPage({
             </section>
 
             {project.measurableResult || project.achievement ? (
-              <section className="rounded-2xl border border-violet/40 bg-violet/15 p-6">
-                <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+              <section className="rounded-2xl border border-violet/30 bg-violet/10 p-6">
+                <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-violet">
                   04 / Verified Results & Recognition
                 </h2>
                 {project.measurableResult ? (
-                  <p className="mt-2 font-display text-2xl font-bold text-ivory">
+                  <p className="mt-2 font-display text-2xl font-bold text-ink">
                     {project.measurableResult}
                   </p>
                 ) : null}
                 {project.resultNote ? (
-                  <p className="mt-2 text-sm leading-relaxed text-ivory/80">
+                  <p className="mt-2 text-sm leading-relaxed text-ink/80">
                     {project.resultNote}
                   </p>
                 ) : null}
                 {project.achievement ? (
-                  <p className="mt-2 font-mono text-sm font-medium text-lime">
+                  <p className="mt-2 font-mono text-sm font-medium text-ink">
                     {project.achievement}
                   </p>
                 ) : null}
@@ -207,7 +202,7 @@ export default async function ProjectCaseStudyPage({
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-ivory/20 bg-ink px-4 py-1.5 font-mono text-xs text-ivory"
+                    className="rounded-full border border-ink/20 bg-ivory-dim/70 px-4 py-1.5 font-mono text-xs text-ink"
                   >
                     {tech}
                   </span>
@@ -217,23 +212,23 @@ export default async function ProjectCaseStudyPage({
           </div>
 
           {/* Next Project Navigation */}
-          <div className="mt-20 border-t border-ivory/15 pt-10">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-light">
+          <div className="mt-20 border-t border-ink/15 pt-10">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
               Next Case Study
             </span>
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="group mt-3 flex items-center justify-between rounded-2xl border border-ivory/15 bg-ink/85 p-6 transition-all hover:border-lime hover:bg-plum/70"
+              className="group mt-3 flex items-center justify-between rounded-2xl border border-ink/15 bg-ivory-dim/45 p-6 transition-colors hover:border-ink hover:bg-ink hover:text-ivory"
             >
               <div>
-                <span className="font-mono text-xs text-lime">
+                <span className="font-mono text-xs text-vermilion">
                   {nextProject.number} · {nextProject.category}
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-bold text-ivory sm:text-3xl">
+                <h3 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
                   {nextProject.name} — {nextProject.subtitle}
                 </h3>
               </div>
-              <ArrowRight className="h-6 w-6 shrink-0 text-ivory transition-transform group-hover:translate-x-1 group-hover:text-lime" />
+              <ArrowRight className="h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
