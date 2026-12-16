@@ -264,12 +264,12 @@ export function ResearchLabSection() {
   return (
     <section
       id="research"
-      className="relative overflow-hidden bg-ink py-24 text-ivory sm:py-32"
+      className="relative overflow-hidden border-b border-ivory/10 bg-obsidian py-24 text-ivory sm:py-32"
     >
       {/* Atmospheric dark editorial gradient */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(119,87,232,0.22),transparent_48%),radial-gradient(circle_at_85%_82%,rgba(255,86,56,0.16),transparent_48%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(119,87,232,0.26),transparent_48%),radial-gradient(circle_at_85%_82%,rgba(255,86,56,0.2),transparent_48%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
