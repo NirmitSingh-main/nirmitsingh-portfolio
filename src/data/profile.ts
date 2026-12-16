@@ -463,7 +463,6 @@ export const profileData = {
     institution: "Vellore Institute of Technology, AP (VIT-AP University)",
     period: "August 2024 – August 2028",
     cgpa: "8.73 / 10.0",
-    cgpaNote: "As stated in October 2026 academic CV",
     coursework: [
       "Machine Learning",
       "Deep Learning",

@@ -57,9 +57,6 @@ export function ExpertiseAndEducationSection() {
                   <span className="font-display text-2xl font-bold text-lime">
                     {profileData.education.cgpa}
                   </span>
-                  <span className="block font-mono text-[10px] text-ivory/55">
-                    {profileData.education.cgpaNote}
-                  </span>
                 </div>
               </div>
 
