@@ -406,46 +406,61 @@ function MedibotVisual({ compact }: { compact?: boolean }) {
   return (
     <div className="relative h-full w-full overflow-hidden rounded-xl bg-ink p-4 text-ivory sm:p-5">
       <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-ivory/60">
-        <span>Illustrative Embedded Hardware Architecture</span>
-        <span>ESP32 · Secondary</span>
+        <span>Illustrative ESP32 Hardware Schematic</span>
+        <span className="text-lime">4–5s Cycle · 250–300 mA</span>
       </div>
       <svg
-        viewBox="0 0 520 220"
+        viewBox="0 0 520 228"
         className={`w-full ${compact ? "h-40" : "h-48 sm:h-56"}`}
         fill="none"
         aria-label="Illustrative embedded hardware schematic for MediBot"
       >
-        <rect x="196" y="64" width="128" height="92" rx="10" fill="#382344" stroke="#C6E86B" />
-        <text x="234" y="106" fill="#C6E86B" fontSize="11" fontWeight="bold" fontFamily="monospace">
+        <rect x="188" y="64" width="144" height="96" rx="10" fill="#382344" stroke="#C6E86B" />
+        <text x="234" y="102" fill="#C6E86B" fontSize="11" fontWeight="bold" fontFamily="monospace">
           ESP32
         </text>
-        <text x="218" y="126" fill="#B7AEC4" fontSize="9" fontFamily="monospace">
-          MCU Controller
+        <text x="206" y="120" fill="#F5F0E8" fontSize="9" fontFamily="monospace">
+          Auth → Match → Sweep
+        </text>
+        <text x="210" y="138" fill="#B7AEC4" fontSize="8.5" fontFamily="monospace">
+          5V DC · 250–300 mA
         </text>
 
-        <rect x="24" y="34" width="120" height="44" rx="8" fill="#2B2436" stroke="#F5F0E8" strokeOpacity="0.25" />
-        <text x="36" y="60" fill="#F5F0E8" fontSize="9.5" fontFamily="monospace">
-          RFID Patient ID
+        <rect x="18" y="28" width="134" height="52" rx="8" fill="#2B2436" stroke="#7757E8" strokeOpacity="0.6" />
+        <text x="28" y="49" fill="#F5F0E8" fontSize="9.5" fontFamily="monospace">
+          MFRC522 RFID
         </text>
-        <line x1="144" y1="56" x2="196" y2="90" stroke="#7757E8" strokeWidth="1.5" />
+        <text x="28" y="66" fill="#B7AEC4" fontSize="8.5" fontFamily="monospace">
+          SPI · GPIO 21/22/18
+        </text>
+        <line x1="152" y1="54" x2="188" y2="92" stroke="#7757E8" strokeWidth="1.5" />
 
-        <rect x="24" y="140" width="120" height="44" rx="8" fill="#2B2436" stroke="#F5F0E8" strokeOpacity="0.25" />
-        <text x="36" y="166" fill="#F5F0E8" fontSize="9.5" fontFamily="monospace">
-          Bluetooth + Voice
+        <rect x="18" y="140" width="134" height="52" rx="8" fill="#2B2436" stroke="#FF5638" strokeOpacity="0.6" />
+        <text x="28" y="161" fill="#F5F0E8" fontSize="9.5" fontFamily="monospace">
+          Bluetooth Voice
         </text>
-        <line x1="144" y1="162" x2="196" y2="132" stroke="#FF5638" strokeWidth="1.5" />
+        <text x="28" y="178" fill="#B7AEC4" fontSize="8.5" fontFamily="monospace">
+          SerialBT · 5–10 m
+        </text>
+        <line x1="152" y1="166" x2="188" y2="134" stroke="#FF5638" strokeWidth="1.5" />
 
-        <rect x="376" y="34" width="120" height="44" rx="8" fill="#2B2436" stroke="#F5F0E8" strokeOpacity="0.25" />
-        <text x="388" y="60" fill="#F5F0E8" fontSize="9.5" fontFamily="monospace">
-          Servo Dispenser
+        <rect x="368" y="28" width="134" height="52" rx="8" fill="#2B2436" stroke="#C6E86B" strokeOpacity="0.6" />
+        <text x="378" y="49" fill="#F5F0E8" fontSize="9.5" fontFamily="monospace">
+          4× SG90 Servos
         </text>
-        <line x1="324" y1="90" x2="376" y2="56" stroke="#C6E86B" strokeWidth="1.5" />
+        <text x="378" y="66" fill="#B7AEC4" fontSize="8.5" fontFamily="monospace">
+          GPIO 13/14/27/26 · 0–180°
+        </text>
+        <line x1="332" y1="92" x2="368" y2="54" stroke="#C6E86B" strokeWidth="1.5" />
 
-        <rect x="376" y="140" width="120" height="44" rx="8" fill="#2B2436" stroke="#F5F0E8" strokeOpacity="0.25" />
-        <text x="388" y="166" fill="#F5F0E8" fontSize="9.5" fontFamily="monospace">
-          OLED Display
+        <rect x="368" y="140" width="134" height="52" rx="8" fill="#2B2436" stroke="#F5F0E8" strokeOpacity="0.3" />
+        <text x="378" y="161" fill="#F5F0E8" fontSize="9.5" fontFamily="monospace">
+          0.96&quot; SSD1306 OLED
         </text>
-        <line x1="324" y1="132" x2="376" y2="162" stroke="#C6E86B" strokeWidth="1.5" />
+        <text x="378" y="178" fill="#B7AEC4" fontSize="8.5" fontFamily="monospace">
+          I2C 0x3C · 128×64
+        </text>
+        <line x1="332" y1="134" x2="368" y2="166" stroke="#C6E86B" strokeWidth="1.5" />
       </svg>
     </div>
   );
