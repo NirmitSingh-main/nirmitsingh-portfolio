@@ -22,7 +22,7 @@ export function ContactFooterSection() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-ink pt-24 pb-12 text-ivory sm:pt-32"
+      className="relative overflow-hidden bg-obsidian pt-24 pb-12 text-ivory sm:pt-32"
     >
       {/* Multi-color editorial horizon gradient */}
       <div
@@ -33,7 +33,7 @@ export function ContactFooterSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="border-b border-ivory/15 pb-16">
           <span className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
-            08 / Research Collaborations & Internships
+            08 / Collaboration & Contact
           </span>
 
           <h2 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
@@ -45,10 +45,9 @@ export function ContactFooterSection() {
           </h2>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/75 sm:text-lg">
-            Open to summer and semester research internships in machine
-            learning, scientific computing, computer vision, and quantum-classical
-            pipelines—particularly academic groups at ETH Zürich and
-            computational research laboratories.
+            Open to research collaborations, engineering opportunities, and
+            technical conversations across machine learning, scientific
+            computing, computer vision, and quantum-classical systems.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
