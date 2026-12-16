@@ -364,11 +364,11 @@ export const profileData = {
       status: "Hardware Prototype",
       featured: false,
       shortDescription:
-        "ESP32-based smart dispensing prototype integrating MFRC522 RFID (SPI) authentication, Bluetooth Serial voice commands, 4× SG90 servo compartments, and a 0.96\" SSD1306 OLED display.",
+        "ESP32-based smart dispensing prototype integrating MFRC522 RFID (SPI) authentication, Bluetooth voice control, 4× SG90 servo compartments, OLED feedback, and an AI medication-triage layer separating OTC dispensing from doctor-approval cases.",
       problemContext:
-        "Manual medicine distribution in high-volume clinics and low-resource settings introduces delays, dispensing errors, and accessibility barriers for elderly or visually impaired patients. MediBot pairs contactless UID card verification with voice-triggered compartmental actuation.",
+        "Manual medicine distribution in high-volume clinics and low-resource settings introduces delays, dispensing errors, and accessibility barriers for elderly or visually impaired patients. MediBot pairs contactless UID verification and voice-triggered actuation with a safety triage gate between basic over-the-counter (OTC) relief and medications requiring physician sign-off.",
       architectureSummary:
-        "Built on an ESP32 microcontroller coordinating an MFRC522 RFID reader over SPI (GPIO 21/22/18/19/23), classic Bluetooth Serial voice command parsing (5–10 m range) for four compartments (Dolo, Pantop, Cetrizine, Multivitamin), four SG90 micro-servos (GPIO 13/14/27/26) driving pusher-gear brackets through a 0°→180°→0° sweep, and a 128×64 SSD1306 OLED over I2C (0x3C, GPIO 32/33).",
+        "Built on an ESP32 microcontroller coordinating an MFRC522 RFID reader over SPI (GPIO 21/22/18/19/23), classic Bluetooth Serial voice command parsing (5–10 m range) for four compartments (Dolo, Pantop, Cetrizine, Multivitamin), four SG90 micro-servos (GPIO 13/14/27/26) driving pusher-gear brackets through a 0°→180°→0° sweep, a 128×64 SSD1306 OLED over I2C (0x3C, GPIO 32/33), and an AI recommendation module that suggests basic non-prescription medicines while flagging higher-risk/prescription requests for mandatory doctor approval.",
       technologies: [
         "ESP32",
         "C++ / Arduino",
@@ -376,11 +376,12 @@ export const profileData = {
         "BluetoothSerial",
         "SG90 Servos",
         "SSD1306 OLED (I2C)",
+        "AI Triage Logic",
       ],
       contributions: [
-        "Co-designed and programmed ESP32 firmware integrating MFRC522 SPI UID verification, case-insensitive Bluetooth voice-command matching, and sequential 4-servo actuation.",
-        "Implemented synchronized dual-channel user feedback across Bluetooth Serial (`APP_OUTLN`) and a 128×64 I2C OLED status screen.",
-        "Evaluated prototype operation across controlled bench trials, observing 4–5 s dispensing cycles, 5–10 m Bluetooth command range, and ~250–300 mA power draw.",
+        "Led the software and firmware coding—implementing MFRC522 SPI UID verification, case-insensitive Bluetooth voice-command matching, and sequential 4-servo actuation on ESP32.",
+        "Implemented the AI-assisted medication recommendation and safety-gating workflow: allowing basic OTC recommendations without doctor intervention while routing stronger or restricted medications to require doctor approval.",
+        "Built synchronized dual-channel status feedback across Bluetooth Serial (`APP_OUTLN`) and a 128×64 I2C OLED display, verified across controlled bench trials (4–5 s cycle, 5–10 m BT range, ~250–300 mA draw).",
       ],
       measurableResult: "4–5 s cycle · 5–10 m BT range · ~250–300 mA draw",
       resultNote:

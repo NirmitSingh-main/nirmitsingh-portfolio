@@ -416,13 +416,16 @@ function MedibotVisual({ compact }: { compact?: boolean }) {
         aria-label="Illustrative embedded hardware schematic for MediBot"
       >
         <rect x="188" y="64" width="144" height="96" rx="10" fill="#382344" stroke="#C6E86B" />
-        <text x="234" y="102" fill="#C6E86B" fontSize="11" fontWeight="bold" fontFamily="monospace">
+        <text x="234" y="96" fill="#C6E86B" fontSize="11" fontWeight="bold" fontFamily="monospace">
           ESP32
         </text>
-        <text x="206" y="120" fill="#F5F0E8" fontSize="9" fontFamily="monospace">
-          Auth → Match → Sweep
+        <text x="199" y="116" fill="#F5F0E8" fontSize="8.5" fontFamily="monospace">
+          AI Triage: OTC vs Rx
         </text>
-        <text x="210" y="138" fill="#B7AEC4" fontSize="8.5" fontFamily="monospace">
+        <text x="200" y="133" fill="#FF5638" fontSize="8" fontFamily="monospace">
+          Rx → Doctor Approval
+        </text>
+        <text x="210" y="148" fill="#B7AEC4" fontSize="8" fontFamily="monospace">
           5V DC · 250–300 mA
         </text>
 
