@@ -364,16 +364,27 @@ export const profileData = {
       status: "Hardware Prototype",
       featured: false,
       shortDescription:
-        "Embedded healthcare prototype automating scheduled medication reminders and dispensing via ESP32, RFID patient authentication, Bluetooth control, servos, and OLED feedback.",
+        "ESP32-based smart dispensing prototype integrating MFRC522 RFID (SPI) authentication, Bluetooth Serial voice commands, 4× SG90 servo compartments, and a 0.96\" SSD1306 OLED display.",
       problemContext:
-        "Medication adherence for elderly or multi-prescription patients benefits from physical verification and low-cost automated dispensing hardware.",
+        "Manual medicine distribution in high-volume clinics and low-resource settings introduces delays, dispensing errors, and accessibility barriers for elderly or visually impaired patients. MediBot pairs contactless UID card verification with voice-triggered compartmental actuation.",
       architectureSummary:
-        "Programmed an ESP32 microcontroller coordinating RFID tag verification, servo-actuated compartment dispensing, Bluetooth triggers, and real-time status feedback on an OLED panel.",
-      technologies: ["ESP32", "Arduino IDE", "RFID", "Bluetooth", "Servo Motors", "OLED"],
-      contributions: [
-        "Programmed ESP32 firmware for timed reminders, voice-assisted triggers, and multi-servo dispensing.",
-        "Integrated RFID authentication for patient-specific compartment access alongside Bluetooth and OLED status displays.",
+        "Built on an ESP32 microcontroller coordinating an MFRC522 RFID reader over SPI (GPIO 21/22/18/19/23), classic Bluetooth Serial voice command parsing (5–10 m range) for four compartments (Dolo, Pantop, Cetrizine, Multivitamin), four SG90 micro-servos (GPIO 13/14/27/26) driving pusher-gear brackets through a 0°→180°→0° sweep, and a 128×64 SSD1306 OLED over I2C (0x3C, GPIO 32/33).",
+      technologies: [
+        "ESP32",
+        "C++ / Arduino",
+        "MFRC522 RFID (SPI)",
+        "BluetoothSerial",
+        "SG90 Servos",
+        "SSD1306 OLED (I2C)",
       ],
+      contributions: [
+        "Co-designed and programmed ESP32 firmware integrating MFRC522 SPI UID verification, case-insensitive Bluetooth voice-command matching, and sequential 4-servo actuation.",
+        "Implemented synchronized dual-channel user feedback across Bluetooth Serial (`APP_OUTLN`) and a 128×64 I2C OLED status screen.",
+        "Evaluated prototype operation across controlled bench trials, observing 4–5 s dispensing cycles, 5–10 m Bluetooth command range, and ~250–300 mA power draw.",
+      ],
+      measurableResult: "4–5 s cycle · 5–10 m BT range · ~250–300 mA draw",
+      resultNote:
+        "Controlled bench measurements from the VIT-AP undergraduate hardware team prototype (six-member team under Dr. Ganesh Reddy Karri).",
       repoStatusLabel: "Hardware / Embedded Prototype",
       accentColor: "#382344",
       visualKind: "medibot",
