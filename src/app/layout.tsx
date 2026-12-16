@@ -95,7 +95,7 @@ export default function RootLayout({
       lang="en"
       className={`${syne.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans bg-obsidian text-ivory antialiased selection:bg-vermilion selection:text-ivory">
+      <body className="font-sans bg-ivory text-ink antialiased selection:bg-vermilion selection:text-ivory">
         <div className="grain-overlay" aria-hidden="true" />
         <CustomCursor />
         <SmoothScrollProvider>

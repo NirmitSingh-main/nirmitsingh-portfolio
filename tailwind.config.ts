@@ -9,17 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#110D17",
+        obsidian: "#14101B",
         ivory: "#F5F0E8",
-        "ivory-dim": "#DCD4C6",
+        "ivory-dim": "#EAE2D4",
         ink: "#19151F",
         "ink-soft": "#241C2E",
         plum: "#382344",
         vermilion: "#FF5638",
         violet: "#7757E8",
         lime: "#C6E86B",
-        muted: "#9A8FAD",
-        "muted-light": "#C7BED6",
+        muted: "#6B6178",
+        "muted-light": "#B7AEC4",
       },
       fontFamily: {
         display: ["var(--font-syne)", "sans-serif"],
@@ -30,7 +30,7 @@ const config: Config = {
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "editorial-mesh":
-          "radial-gradient(at 14% 16%, rgba(255, 86, 56, 0.22) 0px, transparent 50%), radial-gradient(at 84% 20%, rgba(119, 87, 232, 0.28) 0px, transparent 52%), radial-gradient(at 58% 88%, rgba(198, 232, 107, 0.14) 0px, transparent 50%)",
+          "radial-gradient(at 15% 18%, rgba(255, 86, 56, 0.13) 0px, transparent 50%), radial-gradient(at 86% 22%, rgba(119, 87, 232, 0.15) 0px, transparent 48%), radial-gradient(at 60% 85%, rgba(198, 232, 107, 0.14) 0px, transparent 52%)",
       },
     },
   },
