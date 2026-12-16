@@ -93,10 +93,10 @@ export function CustomCursor() {
         <div
           className={`flex items-center justify-center rounded-full border transition-all duration-200 ${
             hoverState === "view"
-              ? "h-20 w-20 border-vermilion bg-ink/90 text-ivory shadow-xl"
+              ? "h-20 w-20 border-lime bg-plum/95 text-ivory shadow-xl"
               : hoverState === "link"
-              ? "h-11 w-11 border-vermilion bg-vermilion/15"
-              : "h-7 w-7 border-ink/35 bg-transparent"
+              ? "h-11 w-11 border-vermilion bg-vermilion/20"
+              : "h-7 w-7 border-ivory/40 bg-transparent"
           }`}
         >
           {label ? (
