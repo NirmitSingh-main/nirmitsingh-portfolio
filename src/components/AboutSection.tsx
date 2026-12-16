@@ -35,19 +35,14 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative border-b border-ivory/10 bg-ink py-24 text-ivory sm:py-32"
+      className="relative border-b border-ink/15 bg-ivory py-24 text-ink sm:py-32"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(119,87,232,0.16),transparent_48%),radial-gradient(circle_at_12%_82%,rgba(255,86,56,0.12),transparent_46%)]"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-12 flex flex-col justify-between gap-4 border-b border-ivory/10 pb-6 sm:flex-row sm:items-end">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="mb-12 flex flex-col justify-between gap-4 border-b border-ink/15 pb-6 sm:flex-row sm:items-end">
           <span className="font-mono text-xs uppercase tracking-[0.16em] text-vermilion">
             {profileData.about.eyebrow}
           </span>
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-light">
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
             {profileData.identity.positioning}
           </span>
         </div>
@@ -56,13 +51,13 @@ export function AboutSection() {
           {/* Asymmetric sticky left column */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-24">
-              <h2 className="about-reveal font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-ivory sm:text-4xl">
+              <h2 className="about-reveal font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl">
                 {profileData.about.headline}
               </h2>
 
-              {/* Procedural editorial schematic (illustrative) */}
-              <div className="about-reveal gradient-border-card mt-8 overflow-hidden rounded-2xl p-6 text-ivory shadow-2xl">
-                <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em] text-ivory/65">
+              {/* Dark ink phase-space schematic anchored on warm ivory */}
+              <div className="about-reveal mt-8 overflow-hidden rounded-2xl border border-ink/15 bg-ink p-6 text-ivory shadow-lg">
+                <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em] text-ivory/60">
                   <span>Phase Space · Convergence Diagram</span>
                   <span className="text-lime">VIT-AP · B.Tech CSE</span>
                 </div>
@@ -81,8 +76,8 @@ export function AboutSection() {
                   </defs>
                   <line x1="20" y1="95" x2="340" y2="95" stroke="#F5F0E8" strokeOpacity="0.14" strokeDasharray="3 4" />
                   <line x1="180" y1="16" x2="180" y2="174" stroke="#F5F0E8" strokeOpacity="0.14" strokeDasharray="3 4" />
-                  <circle cx="132" cy="95" r="56" stroke="#FF5638" strokeOpacity="0.75" strokeWidth="1.2" />
-                  <circle cx="180" cy="95" r="56" stroke="#7757E8" strokeOpacity="0.75" strokeWidth="1.2" />
+                  <circle cx="132" cy="95" r="56" stroke="#FF5638" strokeOpacity="0.7" strokeWidth="1.2" />
+                  <circle cx="180" cy="95" r="56" stroke="#7757E8" strokeOpacity="0.7" strokeWidth="1.2" />
                   <circle cx="228" cy="95" r="56" stroke="#C6E86B" strokeOpacity="0.75" strokeWidth="1.2" />
                   <path
                     d="M 28 148 C 95 142, 124 44, 180 95 C 236 146, 268 48, 332 42"
@@ -90,13 +85,13 @@ export function AboutSection() {
                     strokeWidth="2.2"
                   />
                   <circle cx="180" cy="95" r="5" fill="#C6E86B" />
-                  <text x="58" y="34" fill="#F5F0E8" fillOpacity="0.75" fontSize="9" fontFamily="monospace">
+                  <text x="58" y="34" fill="#F5F0E8" fillOpacity="0.7" fontSize="9" fontFamily="monospace">
                     ML / DL
                   </text>
-                  <text x="155" y="26" fill="#F5F0E8" fillOpacity="0.75" fontSize="9" fontFamily="monospace">
+                  <text x="155" y="26" fill="#F5F0E8" fillOpacity="0.7" fontSize="9" fontFamily="monospace">
                     SCI-ML
                   </text>
-                  <text x="250" y="34" fill="#F5F0E8" fillOpacity="0.75" fontSize="9" fontFamily="monospace">
+                  <text x="250" y="34" fill="#F5F0E8" fillOpacity="0.7" fontSize="9" fontFamily="monospace">
                     QML / HPC
                   </text>
                 </svg>
@@ -126,8 +121,8 @@ export function AboutSection() {
                   key={idx}
                   className={`about-reveal leading-[1.75] ${
                     idx === 0
-                      ? "font-serif text-2xl text-ivory sm:text-[1.7rem] sm:leading-[1.48]"
-                      : "text-base text-ivory/80 sm:text-lg"
+                      ? "font-serif text-2xl text-ink sm:text-[1.7rem] sm:leading-[1.48]"
+                      : "text-base text-ink/78 sm:text-lg"
                   }`}
                 >
                   {para}
@@ -135,23 +130,23 @@ export function AboutSection() {
               ))}
             </div>
 
-            <div className="mt-12 border-t border-ivory/15 pt-8">
-              <p className="about-reveal mb-6 font-mono text-xs uppercase tracking-[0.16em] text-muted-light">
+            <div className="mt-12 border-t border-ink/15 pt-8">
+              <p className="about-reveal mb-6 font-mono text-xs uppercase tracking-[0.16em] text-muted">
                 Engineering & Research Methodology
               </p>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                 {profileData.about.principles.map((item, index) => (
                   <div
                     key={item.label}
-                    className="about-reveal border-l border-ivory/20 pl-4"
+                    className="about-reveal border-l border-ink/20 pl-4"
                   >
-                    <span className="font-mono text-[11px] text-lime">
+                    <span className="font-mono text-[11px] text-vermilion">
                       0{index + 1}
                     </span>
-                    <h3 className="mt-1 font-display text-base font-bold text-ivory">
+                    <h3 className="mt-1 font-display text-base font-bold text-ink">
                       {item.label}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ivory/70">
+                    <p className="mt-2 text-sm leading-relaxed text-ink/70">
                       {item.detail}
                     </p>
                   </div>
