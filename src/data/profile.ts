@@ -71,7 +71,8 @@ export const profileData = {
     role: "Computer Science & Engineering Undergraduate",
     institution: "VIT-AP University",
     location: "Amaravati & Lucknow, India",
-    targetNote: "Applying for 2027 International Research Internships · ETH Zürich & Research Labs",
+    targetNote:
+      "Computer Science & Engineering · VIT-AP University · ML, SciML & Quantum Computing",
     positioning:
       "An engineer exploring the intersection of intelligent systems, scientific computing and computational discovery.",
     heroHeadline: "Building at the intersection of computation and discovery.",
@@ -88,9 +89,9 @@ export const profileData = {
     headline:
       "Bridging machine learning architectures, physical models, and high-throughput computation.",
     paragraphs: [
-      "I am a third-year B.Tech Computer Science and Engineering undergraduate at VIT-AP University (2024–2028, CGPA 8.73/10). My work sits where statistical learning meets physical systems—building reproducible pipelines that extract structure from noisy experimental waveforms, telemetry streams, and optical observations.",
+      "I am a third-year B.Tech Computer Science and Engineering undergraduate at VIT-AP University (2024–2028). My work sits where statistical learning meets physical systems—building reproducible pipelines that extract structure from noisy experimental waveforms, telemetry streams, and optical observations.",
       "Rather than treating neural networks as black boxes, I focus on pairing domain-informed representations—wavelets, spectral transforms, geometric kinematics, and variational quantum circuits—with clean classical baselines and rigorous evaluation.",
-      "I am actively seeking international undergraduate research opportunities, with particular interest in computational science, machine learning systems, and scientific discovery laboratories such as those at ETH Zürich.",
+      "My broader focus spans research engineering, open-source scientific tooling, and applied machine learning systems—exploring how rigorous computation can accelerate discovery across physics, aerospace, and edge perception.",
     ],
     principles: [
       {
